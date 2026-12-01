@@ -5,13 +5,13 @@ if [ -n "$1" ]; then
     DAY=$(printf "%02d" "$1")
 fi
 
-DAY_DIR="year-2025/day-${DAY}"
+DAY_DIR="year-2026/day-${DAY}"
 
 if [ -d "$DAY_DIR" ]; then
     echo "directory '$DAY_DIR' already exists."
     exit 0
 else
-    mkdir "$DAY_DIR"
+    mkdir -p "$DAY_DIR"
     echo "created directory '$DAY_DIR'."
 fi
 
@@ -25,19 +25,11 @@ import (
 )
 
 func main() {
-	input, _ := os.ReadFile("input.txt")
+	in, _ := os.ReadFile("input.txt")
 
-	fmt.Println("part 1:", solvePart1(string(input)))
-
-	fmt.Println("part 2:", solvePart2(string(input)))
-}
-
-func solvePart1(input string) string {
-	return "no solution yet"
-}
-
-func solvePart2(input string) string {
-	return "no solution yet"
+	for _, l := range strings.Fields(string(in)) {
+		fmt.Println(l)
+	}
 }
 EOF
 
