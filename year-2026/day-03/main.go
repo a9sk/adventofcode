@@ -44,4 +44,30 @@ func main() {
 	}
 
 	fmt.Println(tot)
+	tot2 := 0
+
+	for i, p := range m {
+		if !p {
+			continue
+		}
+
+		r, c := i/mod, i%mod
+
+		for j, q := range m {
+			if !q || i == j {
+				continue
+			}
+			r2, c2 := j/mod, j%mod
+
+			dr, dc := r2-r, c2-c
+			rr, rc := -dc, dr
+
+			// do not look at this
+			if r+rr >= 0 && r+rr < mod && c+rc >= 0 && c+rc < mod && r2+rr >= 0 && r2+rr < mod && c2+rc >= 0 && c2+rc < mod && m[(r+rr)*mod+(c+rc)] && m[(r2+rr)*mod+(c2+rc)] {
+				tot2++
+			}
+		}
+	}
+
+	fmt.Println(tot2 / 4)
 }
