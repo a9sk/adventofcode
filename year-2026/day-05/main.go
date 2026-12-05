@@ -14,6 +14,7 @@ func main() {
 	q := []int{0}
 
 	tot := 0
+	tot2 := 0
 
 	for len(q) > 0 {
 		v := q[0]
@@ -46,9 +47,12 @@ func main() {
 				if c[n] <= 3 {
 					tot += n
 				}
+				tot2 += n
 			}
 		}
 	}
 
 	fmt.Println(tot)
+
+	fmt.Println(tot2)
 }
