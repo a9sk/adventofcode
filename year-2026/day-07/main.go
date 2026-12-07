@@ -105,7 +105,7 @@ func main() {
 				ok = false
 			}
 		}
-		if ok && n[c] == "SHOVEL" {
+		if ok && (n[c] == "SHOVEL" || n[c] == "X") {
 			fmt.Printf("%g,%g\n", m[i][len(n)], m[i][len(n)+1])
 		}
 	}
