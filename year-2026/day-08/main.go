@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	// "strings"
+	"math"
 	"slices"
 )
 
@@ -15,6 +16,8 @@ func main() {
 
 	fmt.Sscanf(string(in), "Seed: %s\nPassword start: %d\nPassword length: %d", &s, &ps, &pl)
 
+	s2 := s
+
 	s += string(s[0])
 
 	for i := 1; len(s) < ps+pl; i++ {
@@ -24,4 +27,18 @@ func main() {
 	}
 
 	fmt.Println(s[ps-1 : ps+pl-1])
+
+	var tot2 string
+	ps += 100000000000000
+
+	for i := ps; i < ps+pl; i++ {
+		j := i
+		for j > len(s2) {
+			n := int(math.Round(math.Sqrt(2 * float64(j-len(s2)))))
+			j = (n*(n+3))/2 - j + len(s2)
+		}
+		tot2 += string(s2[j-1])
+	}
+
+	fmt.Println(tot2)
 }
